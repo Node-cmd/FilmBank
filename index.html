@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FilmBank</title>
+    <link rel="shortcut icon" href="assets/favicon-16x16.png" type="image/x-icon">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+
+     <!-- Barra de pesquisa -->
+    <header class="yt-header">
+      <div id="hoverArea"><img id="menu" src="assets/menu.png" /></div>
+      <div class="search-container">
+        <input type="text" id="searchInput" placeholder="Pesquisar" />
+        <button id="searchBtn">
+          <img id="search-img" src="assets/search.png" />
+        </button>
+      </div>
+
+      <!-- filtros -->
+      <section id="filtros">
+        <select id="tipoFiltro">
+          <option value="genero">Gênero</option>
+          <option value="diretor">Diretor</option>
+          <option value="decada">Década</option>
+          <option value="avaliacao">Avaliação</option>
+        </select>
+        <span id="filtroValorContainer">
+          <input id="valorFiltro" type="text" placeholder="Digite o valor" />
+        </span>
+        <button id="aplicarFiltro">Filtrar</button>
+        <button id="limparFiltro">Limpar</button>
+      </section>
+    </header>
+
+    <main>
+      <h1>FilmBank</h1>
+      <div id="forms"></div>
+      <div id="textOutput"></div>
+      <div id="output"></div>
+
+      <!-- Barra lateral -->
+      <div id="barraLateral">
+        <div id="buttons">
+          <button data-action="init">Resetar filmes</button>
+          <button data-action="list">Listar filmes</button>
+          <button data-action="imFeelingLucky">Estou com sorte</button>
+          <button data-action="btnFavoritos">Ver Favoritos</button>
+          <button data-action="countByDirector">Contar filmes por diretor</button>
+          <button data-action="add">Adicionar novo filme</button>
+          <button data-action="update">Atualizar filme</button>
+          <button data-action="delete">Remover filme</button>
+          <button data-action="clear">Limpar catalogo</button>
+          <button data-action="exit">Sair</button>
+        </div>
+      </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script type="module" src="ui.js"></script>
+  </body>
+</html>

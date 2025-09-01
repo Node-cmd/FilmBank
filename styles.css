@@ -1,0 +1,301 @@
+:root {
+  --bg-dark: #071126;
+  --bg-header: #0f2b4a;
+  --card-bg: #0b2742;
+  --accent: #1e90ff;
+  --muted: #89a7c6;
+  --text: #f5f9ff;
+  --glass: rgba(255, 255, 255, 0.04);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0
+}
+
+html,
+body {
+  height: 100%
+}
+
+body {
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  background: radial-gradient(1200px 600px at 10% 10%, rgba(30, 144, 255, 0.04), transparent 8%), var(--bg-dark);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  padding-top: 72px;
+  display: flex;
+  justify-content: flex-start;
+  align-items: flex-start;
+  min-height: 100vh;
+}
+
+.yt-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 64px;
+  background: linear-gradient(180deg, rgba(15, 43, 74, 0.95), var(--bg-header));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 24px;
+  z-index: 1100;
+  box-shadow: 0 6px 20px rgba(4, 15, 30, 0.6);
+}
+
+
+.yt-header .search-container {
+  width: 66%;
+  max-width: 920px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.search-container input {
+  flex: 1;
+  height: 44px;
+  border-radius: 22px;
+  border: none;
+  padding: 0 16px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.015));
+  color: var(--text);
+  font-size: 15px;
+  outline: none;
+}
+
+#searchBtn {
+  height: 44px;
+  width: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  cursor: pointer
+}
+
+#searchBtn img {
+  max-width: 18px;
+  opacity: 0.9
+}
+
+#hoverArea {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 36px;
+  z-index: 1050;
+  display: flex;
+  align-items: flex-start;
+  padding: 18px 8px
+}
+
+#menu {
+  max-width: 28px
+}
+
+#barraLateral {
+  position: fixed;
+  top: 64px;
+  left: -220px;
+  width: 260px;
+  height: calc(100% - 64px);
+  background: linear-gradient(180deg, rgba(11, 39, 66, 0.98), rgba(5, 22, 38, 0.98));
+  backdrop-filter: blur(6px);
+  transition: left .28s, box-shadow .28s;
+  z-index: 1090;
+  padding: 20px 16px;
+  overflow: auto;
+}
+
+#barraLateral.open {
+  left: 0;
+  box-shadow: 4px 0 30px rgba(2, 8, 20, 0.6)
+}
+
+#buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 10px
+}
+
+#buttons button {
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  cursor: pointer;
+  font-size: 14px;
+  transition: transform .12s, background .15s, color .15s;
+}
+
+#buttons button:hover {
+  background: rgba(255, 255, 255, 0.02);
+  color: var(--text);
+  transform: translateX(4px)
+}
+
+main {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 28px 20px 80px 20px;
+}
+
+h1 {
+  font-family: 'Bebas Neue', Arial, sans-serif;
+  text-align: center;
+  color: #ff0000;
+  text-transform: uppercase;
+  font-size: 60px;
+  margin-top: 5px;
+  margin-bottom: 20px;
+}
+
+#output {
+  margin-top: 18px;
+  background: var(--glass);
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  color: var(--muted)
+}
+
+.catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 16px;
+  align-items: start
+}
+
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px
+}
+
+input[type="text"],
+input[type="number"],
+textarea,
+select {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 10px;
+  border-radius: 8px;
+  color: var(--text);
+  outline: none
+}
+
+input:focus,
+textarea:focus {
+  box-shadow: 0 6px 18px rgba(30, 144, 255, 0.06);
+  border-color: rgba(30, 144, 255, 0.18)
+}
+
+@media (max-width:760px) {
+  .youtube-header .search-container {
+    width: 92%
+  }
+
+  main {
+    padding: 18px
+  }
+
+  .catalog-grid {
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 12px
+  }
+}
+
+#filtros {
+  margin-top: 10px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+#filtros select,
+#filtros input,
+#filtros button {
+  padding: 5px;
+  font-size: 14px;
+  color: gray;
+}
+
+#filtros select option {
+  color: var(--bg-dark);
+}
+
+/*estilo da box de filme*/
+.movie-wrapper {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  width: 180px;
+  margin: 10px;
+  padding: 10px;
+  background: #f9f9f9;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.1);
+  position: relative;
+  cursor: pointer;
+}
+
+/*estilo do badge de avaliação do filme*/
+.rating-badge {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: rgba(0, 0, 0, 0.7);
+  color: white;
+  padding: 3px 6px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+/*estilos do botão favorito*/
+.fav-btn {
+  margin-top: 10px;
+  padding: 6px 12px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+  width: 90%;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.fav-btn-favorited {
+  background-color: #28a745; /* Cor verde para "Favoritado" */
+  color: white;
+}
+
+.fav-btn-not-favorited {
+  background-color: #2a4782; /* Cor azul para "Favoritar" */
+  color: white;
+}
+
+/*estilo da aba "detalhes" de cada filme*/
+.movie-details-container {
+  width: 90%;
+  max-width: 900px;
+  margin: 20px auto;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  color: #333;
+}
